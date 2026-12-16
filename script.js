@@ -1,3 +1,4 @@
+
 async function loadGallery() {
   const response = await fetch(
     "https://microcms-proxy.25aw0122.workers.dev/api/gallery"
@@ -15,16 +16,6 @@ async function loadGallery() {
 
     gallery.appendChild(img);
   });
-}
-
-async function loadNews() {
-  const response = await fetch(
-    "https://microcms-proxy.25aw0122.workers.dev/api/news"
-  );
-
-  const data = await response.json();
-
-  console.log(data);
 }
 
 async function loadNews() {
@@ -57,6 +48,5 @@ async function loadNews() {
   });
 }
 
-loadNews();
-
 loadGallery();
+loadNews();
