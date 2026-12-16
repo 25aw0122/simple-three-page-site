@@ -27,4 +27,36 @@ async function loadNews() {
   console.log(data);
 }
 
+async function loadNews() {
+  const response = await fetch(
+    "https://microcms-proxy.25aw0122.workers.dev/api/news"
+  );
+
+  const data = await response.json();
+
+  const newsList = document.querySelector("#news-list");
+
+  data.contents.forEach((news) => {
+    const article = document.createElement("article");
+
+    const title = document.createElement("h3");
+    title.textContent = news.title;
+
+    const thumbnail = document.createElement("img");
+    thumbnail.src = news.thumbnail.url;
+    thumbnail.alt = news.title;
+
+    const body = document.createElement("div");
+    body.innerHTML = news.body;
+
+    article.appendChild(thumbnail);
+    article.appendChild(title);
+    article.appendChild(body);
+
+    newsList.appendChild(article);
+  });
+}
+
+loadNews();
+
 loadGallery();
