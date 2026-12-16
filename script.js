@@ -17,4 +17,14 @@ async function loadGallery() {
   });
 }
 
+async function loadNews() {
+  const response = await fetch(
+    "https://microcms-proxy.25aw0122.workers.dev/api/news"
+  );
+
+  const data = await response.json();
+
+  console.log(data);
+}
+
 loadGallery();
